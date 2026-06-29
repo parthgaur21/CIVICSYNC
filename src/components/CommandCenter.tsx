@@ -58,6 +58,7 @@ import {
   Cell,
   Legend
 } from "recharts";
+import CivicSyncLogo from "./CivicSyncLogo";
 
 interface CommandCenterProps {
   currentUser: ResidentUser | null;
@@ -711,9 +712,7 @@ export default function CommandCenter({ currentUser }: CommandCenterProps) {
       {/* Role Bypass Switcher */}
       <div className="flex flex-wrap items-center justify-between gap-4 p-4 mb-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-neutral-800 shadow-sm">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
-            <Shield className="w-5 h-5" />
-          </div>
+          <CivicSyncLogo sizeClassName="w-10 h-10" glow="subtle" />
           <div>
             <h2 className="text-sm font-black tracking-tight flex items-center gap-2">
               CivicSync Secure Console

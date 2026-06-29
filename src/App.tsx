@@ -21,10 +21,22 @@ import { auth, db, handleFirestoreError, OperationType } from "./firebase";
 import { triggerAction } from "./utils/rewardsManager";
 import ThemeToggle from "./components/ThemeToggle";
 import { useTheme } from "./components/ThemeContext";
+import CivicSyncLogo from "./components/CivicSyncLogo";
+import { DeveloperFooter } from "./components/DeveloperIdentity";
 
 type ViewState = "landing" | "report" | "feed" | "dashboard" | "login" | "rewards" | "connect" | "marketplace" | "command-center";
 
 export default function App() {
+  // Application Loading State (Splash Screen)
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+    }, 2200);
+    return () => clearTimeout(timer);
+  }, []);
+
   // Navigation State
   const [view, setView] = useState<ViewState>("landing");
   const [feedCategoryFilter, setFeedCategoryFilter] = useState("All");
@@ -32,6 +44,26 @@ export default function App() {
   // User Authentication State
   const [currentUser, setCurrentUser] = useState<ResidentUser | null>(null);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
+  const [connectActiveTab, setConnectActiveTab] = useState<"dashboard" | "chat" | "polls" | "events" | "alerts">("dashboard");
+
+  // Handle global custom events for CivicSync navigation
+  useEffect(() => {
+    const handleOpenProfile = () => {
+      setIsProfileOpen(true);
+    };
+    const handleSetConnectTab = (e: Event) => {
+      const customEvent = e as CustomEvent;
+      if (customEvent.detail && customEvent.detail.tab) {
+        setConnectActiveTab(customEvent.detail.tab);
+      }
+    };
+    window.addEventListener("open-profile-modal", handleOpenProfile);
+    window.addEventListener("set-connect-tab", handleSetConnectTab);
+    return () => {
+      window.removeEventListener("open-profile-modal", handleOpenProfile);
+      window.removeEventListener("set-connect-tab", handleSetConnectTab);
+    };
+  }, []);
 
   // Reports state with localStorage persistence
   const [reports, setReports] = useState<IssueReport[]>([]);
@@ -389,6 +421,63 @@ export default function App() {
 
   return (
     <RewardsProvider currentUserId={currentUser?.id}>
+      {/* 3. Splash / Loading Screen */}
+      <AnimatePresence mode="wait">
+        {isLoading && (
+          <motion.div
+            key="splash"
+            className="fixed inset-0 z-50 bg-[#F8FAFC] dark:bg-[#060410] flex flex-col items-center justify-center text-center p-6"
+            initial={{ opacity: 1 }}
+            exit={{ opacity: 0, transition: { duration: 0.5, ease: "easeOut" } }}
+          >
+            {/* Ambient background glows for Splash */}
+            <div className="absolute top-[30%] left-[25%] w-[350px] h-[350px] sm:w-[500px] sm:h-[500px] rounded-full bg-emerald-400/10 dark:bg-emerald-500/10 blur-[100px]" />
+            <div className="absolute bottom-[30%] right-[25%] w-[350px] h-[350px] sm:w-[500px] sm:h-[500px] rounded-full bg-blue-400/10 dark:bg-cyan-500/10 blur-[100px]" />
+            
+            <div className="relative z-10 flex flex-col items-center space-y-6">
+              {/* Logo with Slow 3D Rotation */}
+              <CivicSyncLogo
+                sizeClassName="w-24 h-24 sm:w-32 sm:h-32"
+                glow="blue-green"
+                animateSlowRotation
+              />
+              
+              {/* CivicSync Title and Subtitle */}
+              <div className="space-y-2 mt-4">
+                <h1 className="text-4xl sm:text-5xl font-black text-slate-800 dark:text-white font-display tracking-tight leading-none">
+                  Civic<span className="text-emerald-500 dark:text-purple-400 font-black">Sync</span>
+                </h1>
+                <p className="text-[10px] sm:text-xs font-mono text-slate-400 dark:text-neutral-500 uppercase tracking-widest font-bold">
+                  Democracy Tech Hub • Syncing Civil Data
+                </p>
+              </div>
+
+              {/* Secure loader status bar */}
+              <div className="w-48 h-1 bg-slate-200 dark:bg-white/10 rounded-full overflow-hidden mt-6 relative">
+                <motion.div
+                  className="absolute left-0 top-0 h-full bg-gradient-to-r from-emerald-500 via-teal-500 to-blue-500 dark:from-emerald-400 dark:via-teal-300 dark:to-blue-400"
+                  initial={{ width: "0%" }}
+                  animate={{ width: "100%" }}
+                  transition={{ duration: 2, ease: "easeInOut" }}
+                />
+              </div>
+
+              {/* Subtle Developer Signature */}
+              <motion.div 
+                className="pt-6"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.6, duration: 0.5 }}
+              >
+                <p className="text-xs sm:text-sm text-slate-500/80 dark:text-neutral-500/80 font-medium tracking-wide">
+                  Built with <span className="text-rose-500">❤️</span> by <span className="text-slate-800 dark:text-slate-200 font-bold">Parth Gaur</span>
+                </p>
+              </motion.div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       <div className="min-h-screen text-neutral-800 dark:text-neutral-100 antialiased font-sans flex flex-col relative overflow-x-hidden selection:bg-purple-500/30 selection:text-white">
       {/* Dynamic Animated Glassy/Mesh Blue-Purple Background */}
       <div className="fixed inset-0 bg-[#F8FAFC] bg-gradient-to-tr from-[#F1F5F9] via-[#F8FAFC] to-emerald-50/25 dark:bg-[#060410] dark:bg-gradient-to-tr dark:from-[#08051a] dark:via-[#030308] dark:to-[#12061e] z-[-1] overflow-hidden">
@@ -430,33 +519,13 @@ export default function App() {
           {/* Dynamic Header Navbar (Glassmorphic) */}
           <header className="sticky top-0 z-40 bg-white/80 dark:bg-[#070512]/50 backdrop-blur-xl border-b border-black/5 dark:border-white/5 px-6 py-4 flex flex-col md:flex-row justify-between items-center gap-4 transition-all duration-300 shadow-sm dark:shadow-none">
             <div className="flex items-center gap-3 cursor-pointer group select-none" onClick={() => setView("landing")}>
-              <div className="relative w-12 h-12 rounded-2xl bg-gradient-to-tr from-purple-500 via-indigo-500 to-pink-500 p-0.5 flex items-center justify-center shadow-lg shadow-purple-500/20 group-hover:shadow-purple-500/40 group-hover:scale-105 transition-all duration-300">
-                {/* Inner background box with rich dark color */}
-                <div className="w-full h-full bg-white dark:bg-[#080516] rounded-[14px] flex items-center justify-center overflow-hidden">
-                  <svg className="w-8 h-8" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                      <linearGradient id="logo-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stopColor="#a855f7" />
-                        <stop offset="50%" stopColor="#6366f1" />
-                        <stop offset="100%" stopColor="#ec4899" />
-                      </linearGradient>
-                      <linearGradient id="logo-accent-gradient" x1="0%" y1="100%" x2="100%" y2="0%">
-                        <stop offset="0%" stopColor="#3b82f6" />
-                        <stop offset="100%" stopColor="#ec4899" />
-                      </linearGradient>
-                    </defs>
-                    <circle cx="16" cy="16" r="14" stroke="url(#logo-gradient)" strokeWidth="1.5" strokeDasharray="5 3" className="animate-spin" style={{ animationDuration: '20s', transformOrigin: 'center' }} opacity="0.75" />
-                    <circle cx="16" cy="16" r="10.5" stroke="url(#logo-accent-gradient)" strokeWidth="1" strokeDasharray="3 4" className="animate-spin" style={{ animationDuration: '10s', transformOrigin: 'center', animationDirection: 'reverse' }} opacity="0.5" />
-                    <path d="M16 5.5C12.4 5.5 9.5 8.4 9.5 12C9.5 16.5 16 23.5 16 23.5S22.5 16.5 22.5 12C22.5 8.4 19.6 5.5 16 5.5Z" fill="url(#logo-gradient)" fillOpacity="0.15" stroke="url(#logo-gradient)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                    <circle cx="16" cy="12" r="3" fill="url(#logo-accent-gradient)" />
-                    <circle cx="16" cy="12" r="1" fill="#ffffff" />
-                  </svg>
-                </div>
+              <div className="relative">
+                <CivicSyncLogo sizeClassName="w-10 h-10 md:w-12 md:h-12" glow="subtle" hoverScale />
                 
                 {/* Absolute badge dot on the edge of the logo to represent sync state */}
-                <span className="absolute -top-1 -right-1 flex h-3 w-3">
+                <span className="absolute -top-0.5 -right-0.5 flex h-2.5 w-2.5">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
                 </span>
               </div>
               <div>
@@ -486,7 +555,7 @@ export default function App() {
                     view === "landing" ? "bg-white dark:bg-white/10 text-slate-900 dark:text-white shadow-sm border border-black/5 dark:border-white/5" : "text-slate-500 dark:text-neutral-400 hover:text-slate-900 dark:hover:text-white"
                   }`}
                 >
-                  Home / Overview
+                  Home
                 </button>
                 
                 {currentUser ? (
@@ -497,70 +566,23 @@ export default function App() {
                         view === "report" ? "bg-white dark:bg-white/10 text-slate-900 dark:text-white shadow-sm border border-black/5 dark:border-white/5" : "text-slate-500 dark:text-neutral-400 hover:text-slate-900 dark:hover:text-white"
                       }`}
                     >
-                      File Report
+                      Report Issue
                     </button>
 
                     <button
-                      onClick={() => {
-                        setFeedCategoryFilter("All");
-                        setView("feed");
-                      }}
-                      className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold tracking-wide transition-all duration-200 cursor-pointer ${
-                        view === "feed" ? "bg-white dark:bg-white/10 text-slate-900 dark:text-white shadow-sm border border-black/5 dark:border-white/5" : "text-slate-500 dark:text-neutral-400 hover:text-slate-900 dark:hover:text-white"
-                      }`}
+                      onClick={() => window.dispatchEvent(new CustomEvent("open-civicsync-ai-assistant"))}
+                      className="px-3.5 py-1.5 rounded-lg text-xs font-semibold tracking-wide transition-all duration-200 cursor-pointer text-slate-500 dark:text-neutral-400 hover:text-slate-900 dark:hover:text-white"
                     >
-                      Public Board
-                    </button>
-
-                    <button
-                      onClick={() => setView("dashboard")}
-                      className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold tracking-wide transition duration-200 cursor-pointer ${
-                        view === "dashboard" ? "bg-white dark:bg-white/10 text-slate-900 dark:text-white shadow-sm border border-black/5 dark:border-white/5" : "text-slate-500 dark:text-neutral-400 hover:text-slate-900 dark:hover:text-white"
-                      }`}
-                    >
-                      Dashboard
-                    </button>
-
-                    <button
-                      onClick={() => setView("rewards")}
-                      className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold tracking-wide transition duration-200 cursor-pointer ${
-                        view === "rewards" ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20" : "text-slate-500 dark:text-neutral-400 hover:text-slate-900 dark:hover:text-white"
-                      }`}
-                    >
-                      Impact Rewards
-                    </button>
-
-                    <button
-                      onClick={() => setView("connect")}
-                      className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold tracking-wide transition duration-200 cursor-pointer ${
-                        view === "connect" ? "bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20" : "text-slate-500 dark:text-neutral-400 hover:text-slate-900 dark:hover:text-white"
-                      }`}
-                    >
-                      CivicConnect
-                    </button>
-
-                    <button
-                      onClick={() => setView("marketplace")}
-                      className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold tracking-wide transition duration-200 cursor-pointer ${
-                        view === "marketplace" ? "bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20" : "text-slate-500 dark:text-neutral-400 hover:text-slate-900 dark:hover:text-white"
-                      }`}
-                    >
-                      Civic Marketplace
-                    </button>
-
-                    <button
-                      onClick={() => setView("command-center")}
-                      className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold tracking-wide transition duration-200 cursor-pointer ${
-                        view === "command-center" ? "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20" : "text-slate-500 dark:text-neutral-400 hover:text-slate-900 dark:hover:text-white"
-                      }`}
-                    >
-                      Command Center
+                      AI Assistant
                     </button>
                   </>
                 ) : (
-                  <span className="text-[10px] text-neutral-500 px-3 py-1 bg-slate-200 dark:bg-black/25 rounded-md border border-black/5 dark:border-white/5 font-mono select-none">
-                    🔒 Resident Credentials Required
-                  </span>
+                  <button
+                    onClick={() => setView("login")}
+                    className="px-3.5 py-1.5 rounded-lg text-xs font-semibold tracking-wide transition-all duration-200 cursor-pointer text-slate-500 dark:text-neutral-400 hover:text-slate-900 dark:hover:text-white"
+                  >
+                    Sign In
+                  </button>
                 )}
               </nav>
 
@@ -644,14 +666,8 @@ export default function App() {
             <div className="space-y-8">
               {/* Logo / Header */}
               <div className="flex items-center gap-3 cursor-pointer group select-none" onClick={() => setView("landing")}>
-                <div className="relative w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500 via-teal-500 to-blue-500 dark:from-purple-500 dark:via-indigo-500 dark:to-pink-500 p-0.5 flex items-center justify-center shadow-lg shadow-emerald-500/15 dark:shadow-purple-500/15">
-                  <div className="w-full h-full bg-white dark:bg-[#080516] rounded-[9px] flex items-center justify-center">
-                    <svg className="w-6 h-6" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <circle cx="16" cy="16" r="14" stroke="url(#logo-gradient)" strokeWidth="1.5" strokeDasharray="5 3" opacity="0.6" />
-                      <path d="M16 5.5C12.4 5.5 9.5 8.4 9.5 12C9.5 16.5 16 23.5 16 23.5S22.5 16.5 22.5 12C22.5 8.4 19.6 5.5 16 5.5Z" fill="url(#logo-gradient)" fillOpacity="0.2" stroke="url(#logo-gradient)" strokeWidth="1.5" />
-                      <circle cx="16" cy="12" r="2.5" fill="#10b981" />
-                    </svg>
-                  </div>
+                <div className="relative">
+                  <CivicSyncLogo sizeClassName="w-10 h-10" glow="subtle" hoverScale />
                   <span className="absolute -top-0.5 -right-0.5 flex h-2 w-2">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                     <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
@@ -809,10 +825,10 @@ export default function App() {
               <div className="flex items-center gap-3">
                 {/* Brand Title on Mobile */}
                 <div className="lg:hidden flex items-center gap-2 cursor-pointer" onClick={() => setView("landing")}>
+                  <CivicSyncLogo sizeClassName="w-8 h-8" glow="subtle" />
                   <span className="text-lg font-black text-slate-800 dark:text-white">
-                    Civic<span className="text-purple-500 dark:text-purple-400">Sync</span>
+                    Civic<span className="text-emerald-500 dark:text-purple-400">Sync</span>
                   </span>
-                  <span className="h-1.5 w-1.5 rounded-full bg-purple-400 animate-pulse shrink-0" />
                 </div>
                 <h2 className="text-sm font-extrabold text-slate-500 dark:text-neutral-400 uppercase tracking-wider hidden lg:block">
                   {view === "dashboard" ? "Command Center / Analytics" : view === "report" ? "Incident Reporting Intake" : view === "connect" ? "Hyperlocal Community Connection" : view === "marketplace" ? "Civic Marketplace" : view === "command-center" ? "Municipal Officer Command Center" : "Public Safety Board"}
@@ -910,7 +926,7 @@ export default function App() {
                   )}
                   {view === "dashboard" && <Dashboard reports={reports} setView={setView} onUpdateReport={handleUpdateReport} />}
                   {view === "rewards" && <CivicImpactRewards currentUser={currentUser} setView={setView} />}
-                  {view === "connect" && <CivicConnect currentUser={currentUser} />}
+                  {view === "connect" && <CivicConnect currentUser={currentUser} initialTab={connectActiveTab} />}
                   {view === "marketplace" && <CivicMarketplace currentUser={currentUser} />}
                   {view === "command-center" && <CommandCenter currentUser={currentUser} />}
                 </motion.div>
@@ -921,17 +937,8 @@ export default function App() {
       )}
 
       {/* Unified Civic Status Footer */}
-      <footer className="border-t border-white/5 bg-[#070512]/40 backdrop-blur-md py-6 px-6 text-center text-xs text-neutral-500 relative z-10">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4 text-neutral-500">
-          <p>© 2026 Civic Sync. Distributed Municipal Security & Action Initiative.</p>
-          <div className="flex gap-4">
-            <span className="hover:text-purple-400 transition cursor-pointer">Constituent Charter</span>
-            <span>•</span>
-            <span className="hover:text-purple-400 transition cursor-pointer">API Integrations</span>
-            <span>•</span>
-            <span className="hover:text-purple-400 transition cursor-pointer">Privacy Safeguards</span>
-          </div>
-        </div>
+      <footer className="border-t border-black/5 dark:border-white/5 bg-white/40 dark:bg-[#070512]/40 backdrop-blur-md relative z-10">
+        <DeveloperFooter />
       </footer>
 
       {isProfileOpen && currentUser && (

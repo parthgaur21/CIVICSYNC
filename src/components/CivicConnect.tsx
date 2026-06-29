@@ -76,6 +76,7 @@ export interface ConnectAlert {
 
 interface CivicConnectProps {
   currentUser: ResidentUser | null;
+  initialTab?: "dashboard" | "chat" | "polls" | "events" | "alerts";
 }
 
 // ==========================================
@@ -193,9 +194,15 @@ const SEED_ALERTS: ConnectAlert[] = [
   }
 ];
 
-export default function CivicConnect({ currentUser }: CivicConnectProps) {
+export default function CivicConnect({ currentUser, initialTab }: CivicConnectProps) {
   // Navigation tabs: "dashboard" | "chat" | "polls" | "events" | "alerts"
-  const [activeTab, setActiveTab] = useState<"dashboard" | "chat" | "polls" | "events" | "alerts">("dashboard");
+  const [activeTab, setActiveTab] = useState<"dashboard" | "chat" | "polls" | "events" | "alerts">(initialTab || "dashboard");
+
+  useEffect(() => {
+    if (initialTab) {
+      setActiveTab(initialTab);
+    }
+  }, [initialTab]);
   const [radius, setRadius] = useState<RadiusType>("2km");
   const [privacyMode, setPrivacyMode] = useState<PrivacyMode>("public");
 

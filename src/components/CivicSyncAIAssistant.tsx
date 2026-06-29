@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Bot, X, Send, AlertTriangle, Sparkles, RefreshCw, ChevronRight, StopCircle, RotateCcw, ShieldAlert } from "lucide-react";
+import CivicSyncLogo from "./CivicSyncLogo";
 
 interface Message {
   id: string;
@@ -68,6 +69,17 @@ export default function CivicSyncAIAssistant() {
   useEffect(() => {
     sessionStorage.setItem("civic_sync_chat_history", JSON.stringify(messages));
   }, [messages]);
+
+  // Handle external open trigger event
+  useEffect(() => {
+    const handleOpen = () => {
+      setIsOpen(true);
+    };
+    window.addEventListener("open-civicsync-ai-assistant", handleOpen);
+    return () => {
+      window.removeEventListener("open-civicsync-ai-assistant", handleOpen);
+    };
+  }, []);
 
   // Handle Auto-Scroll
   const scrollToBottom = () => {
@@ -384,9 +396,9 @@ export default function CivicSyncAIAssistant() {
             {/* Header section with branding */}
             <div className="px-6 py-5 border-b border-black/5 dark:border-white/5 flex items-center justify-between relative z-10 bg-black/[0.02] dark:bg-black/25">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500/15 to-blue-500/15 dark:from-emerald-500/10 dark:to-teal-500/10 border border-black/10 dark:border-white/10 flex items-center justify-center text-emerald-600 dark:text-emerald-400 relative overflow-hidden group">
-                  <div className="absolute inset-0 bg-gradient-to-r from-emerald-500/20 to-blue-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                  <Bot className="w-5 h-5 relative z-10 text-emerald-600 dark:text-emerald-400" />
+                <div className="relative w-10 h-10 shrink-0">
+                  <CivicSyncLogo sizeClassName="w-10 h-10" circular glow="subtle" />
+                  <span className="absolute bottom-0 right-0 block h-2.5 w-2.5 rounded-full bg-emerald-500 ring-2 ring-white dark:ring-slate-900" />
                 </div>
                 <div>
                   <h3 id="civicsync-assistant-title" className="text-sm font-bold text-slate-800 dark:text-white tracking-wide flex items-center gap-1.5 leading-none font-display">

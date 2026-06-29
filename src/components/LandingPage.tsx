@@ -23,10 +23,14 @@ import {
 import { IssueReport, ResidentUser } from "../types";
 import LoginPage from "./LoginPage";
 import Tilt from "./Tilt";
+import CityNewsWidget from "./CityNewsWidget";
+import QuickAccessHub from "./QuickAccessHub";
+import CivicSyncLogo from "./CivicSyncLogo";
+import { DeveloperFooter } from "./DeveloperIdentity";
 
 interface LandingPageProps {
   reports: IssueReport[];
-  setView: (view: "landing" | "report" | "feed" | "dashboard" | "login") => void;
+  setView: (view: any) => void;
   currentUser: ResidentUser | null;
   onLogin: (user: ResidentUser) => void;
 }
@@ -271,22 +275,7 @@ export default function LandingPage({ reports, setView, currentUser, onLogin }: 
                     transform: "translateZ(40px)",
                   }}
                 >
-                  <svg className="w-full h-full" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                      <linearGradient id="logo-gr" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stopColor="#a855f7" />
-                        <stop offset="50%" stopColor="#6366f1" />
-                        <stop offset="100%" stopColor="#ec4899" />
-                      </linearGradient>
-                      <linearGradient id="logo-ac-gr" x1="0%" y1="100%" x2="100%" y2="0%">
-                        <stop offset="0%" stopColor="#3b82f6" />
-                        <stop offset="100%" stopColor="#ec4899" />
-                      </linearGradient>
-                    </defs>
-                    <circle cx="16" cy="16" r="14" stroke="url(#logo-gr)" strokeWidth="1.5" strokeDasharray="5 3" className="animate-spin" style={{ animationDuration: '20s', transformOrigin: 'center' }} opacity="0.8" />
-                    <path d="M16 5.5C12.4 5.5 9.5 8.4 9.5 12C9.5 16.5 16 23.5 16 23.5S22.5 16.5 22.5 12C22.5 8.4 19.6 5.5 16 5.5Z" fill="url(#logo-gr)" fillOpacity="0.2" stroke="url(#logo-gr)" strokeWidth="2" />
-                    <circle cx="16" cy="12" r="3" fill="url(#logo-ac-gr)" />
-                  </svg>
+                  <CivicSyncLogo sizeClassName="w-full h-full" glow="blue-green" />
                 </motion.div>
 
                 {/* Main Glass Widget wrapped in Tilt (strictly max 8 degree bounds) */}
@@ -413,6 +402,11 @@ export default function LandingPage({ reports, setView, currentUser, onLogin }: 
         </motion.div>
       </section>
 
+      {/* Interactive Feature Command Hub */}
+      <section id="quick-access-hub-section" className="py-6">
+        <QuickAccessHub setView={setView} currentUser={currentUser} />
+      </section>
+
       {/* Precision Reporting Flow */}
       <section id="how-it-works" className="space-y-16">
         <div className="text-center space-y-4">
@@ -476,6 +470,11 @@ export default function LandingPage({ reports, setView, currentUser, onLogin }: 
             </Tilt>
           ))}
         </div>
+      </section>
+
+      {/* City News Widget */}
+      <section id="city-news-section">
+        <CityNewsWidget />
       </section>
 
       {/* Live Incident Feed (Horizontal Scroll) */}
@@ -631,30 +630,8 @@ export default function LandingPage({ reports, setView, currentUser, onLogin }: 
       )}
 
       {/* Footer Section */}
-      <footer className="pt-12 border-t border-black/5 dark:border-white/5 space-y-6 text-left">
-        <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-          <div className="space-y-1">
-            <div className="text-base font-bold text-slate-900 dark:text-white tracking-tight font-display">Civic Sync</div>
-            <div className="text-[11px] text-slate-400 dark:text-neutral-500 font-mono uppercase">
-              Algorithmic Accountability Initiative • © 2026 Civic Sync
-            </div>
-          </div>
-
-          <div className="flex flex-wrap justify-center gap-x-8 gap-y-2 text-xs text-slate-600 dark:text-neutral-400 font-medium">
-            <a href="#" className="hover:text-purple-600 dark:hover:text-purple-400 transition underline underline-offset-4">Privacy Framework</a>
-            <a href="#" className="hover:text-purple-600 dark:hover:text-purple-400 transition underline underline-offset-4">Terms of Access</a>
-            <a href="#" className="hover:text-purple-600 dark:hover:text-purple-400 transition underline underline-offset-4">Endpoint Spec</a>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <a href="#" className="w-8 h-8 rounded-lg glass-panel flex items-center justify-center hover:text-cyan-400 transition text-neutral-400 hover:border-cyan-500/25">
-              <Globe className="w-4 h-4" />
-            </a>
-            <a href="#" className="w-8 h-8 rounded-lg glass-panel flex items-center justify-center hover:text-purple-400 transition text-neutral-400 hover:border-purple-500/25">
-              <Network className="w-4 h-4" />
-            </a>
-          </div>
-        </div>
+      <footer className="pt-6 border-t border-black/5 dark:border-white/5 space-y-6">
+        <DeveloperFooter />
       </footer>
     </div>
   );

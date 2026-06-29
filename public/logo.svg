@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <!-- Gradients -->
+    <!-- Green C Shape Gradient -->
+    <linearGradient id="c-shape-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#bef264" /> <!-- Light Lime -->
+      <stop offset="40%" stop-color="#84cc16" /> <!-- Lime -->
+      <stop offset="100%" stop-color="#10b981" /> <!-- Emerald -->
+    </linearGradient>
+
+    <!-- Hand Gradient -->
+    <linearGradient id="hand-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284c7" /> <!-- Deep Blue -->
+      <stop offset="60%" stop-color="#06b6d4" /> <!-- Cyan -->
+      <stop offset="100%" stop-color="#22d3ee" /> <!-- Bright Cyan -->
+    </linearGradient>
+
+    <!-- Leaf Gradient -->
+    <linearGradient id="leaf-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#047857" /> <!-- Deep Green -->
+      <stop offset="50%" stop-color="#10b981" /> <!-- Emerald -->
+      <stop offset="100%" stop-color="#bef264" /> <!-- Lime -->
+    </linearGradient>
+
+    <!-- Main Central Tower Gradients -->
+    <linearGradient id="building-mid-left" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0369a1" />
+      <stop offset="100%" stop-color="#0284c7" />
+    </linearGradient>
+    <linearGradient id="building-mid-right" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284c7" />
+      <stop offset="100%" stop-color="#0ea5e9" />
+    </linearGradient>
+
+    <!-- Left Tower Gradients -->
+    <linearGradient id="building-left-left" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0f766e" />
+      <stop offset="100%" stop-color="#0d9488" />
+    </linearGradient>
+    <linearGradient id="building-left-right" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0d9488" />
+      <stop offset="100%" stop-color="#14b8a6" />
+    </linearGradient>
+
+    <!-- Right Tower Gradients -->
+    <linearGradient id="building-right-left" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1d4ed8" />
+      <stop offset="100%" stop-color="#2563eb" />
+    </linearGradient>
+    <linearGradient id="building-right-right" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#3b82f6" />
+    </linearGradient>
+
+    <!-- Soft Ambient Glow Shadow -->
+    <filter id="glow-filter" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="15" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Ambient background glow for Logo -->
+  <circle cx="256" cy="240" r="190" fill="#06b6d4" opacity="0.03" filter="url(#glow-filter)" />
+
+  <!-- MAIN EMBLEM GROUP -->
+  <g id="main-logo-graphics" transform="translate(0, -10)">
+    
+    <!-- 1. THE BIG GREEN 'C' SHAPE (Globe & Leaf integration) -->
+    <!-- Beautiful tapered outer loop starting top-right, sweeping left, down and inner -->
+    <path d="M 370 140 
+             C 340 95, 275 80, 220 85
+             C 140 92, 85 160, 80 240
+             C 75 320, 130 395, 210 415
+             C 255 425, 290 415, 310 400
+             C 270 410, 230 405, 195 385
+             C 135 350, 115 285, 125 225
+             C 135 165, 185 115, 250 110
+             C 300 106, 345 125, 370 140 Z" 
+          fill="url(#c-shape-grad)" />
+
+    <!-- 2. TRIPLE 3D BUILDINGS (Inside the C Globe) -->
+    <!-- A. Left Tower (Teal-ish Accent) -->
+    <g id="tower-left">
+      <!-- Left side face -->
+      <path d="M 210 245 L 225 235 L 225 320 L 210 330 Z" fill="url(#building-left-left)" />
+      <!-- Right side face -->
+      <path d="M 225 235 L 240 245 L 240 330 L 225 320 Z" fill="url(#building-left-right)" />
+      <!-- Windows (Left face) -->
+      <rect x="215" y="255" width="4" height="8" rx="0.5" fill="#e0f2fe" opacity="0.6" transform="skewY(-30) translate(62, -10)" />
+      <rect x="215" y="275" width="4" height="8" rx="0.5" fill="#e0f2fe" opacity="0.6" transform="skewY(-30) translate(62, -10)" />
+      <!-- Windows (Right face) -->
+      <rect x="229" y="255" width="4" height="8" rx="0.5" fill="#e0f2fe" opacity="0.7" transform="skewY(30) translate(-92, -135)" />
+      <rect x="229" y="275" width="4" height="8" rx="0.5" fill="#e0f2fe" opacity="0.7" transform="skewY(30) translate(-92, -135)" />
+    </g>
+
+    <!-- B. Center Tower (The tallest blue tower, central focus) -->
+    <g id="tower-center">
+      <!-- Left side face -->
+      <path d="M 245 180 L 270 160 L 270 335 L 245 355 Z" fill="url(#building-mid-left)" />
+      <!-- Right side face -->
+      <path d="M 270 160 L 295 180 L 295 355 L 270 335 Z" fill="url(#building-mid-right)" />
+      <!-- Roof Caps (3D Depth) -->
+      <path d="M 245 180 L 270 160 L 295 180 L 270 195 Z" fill="#38bdf8" opacity="0.4" />
+      
+      <!-- Windows Center Left Face -->
+      <g opacity="0.8">
+        <rect x="251" y="200" width="6" height="12" rx="1" fill="#f0f9ff" />
+        <rect x="251" y="225" width="6" height="12" rx="1" fill="#f0f9ff" />
+        <rect x="251" y="250" width="6" height="12" rx="1" fill="#f0f9ff" />
+        <rect x="251" y="275" width="6" height="12" rx="1" fill="#f0f9ff" />
+        <rect x="251" y="300" width="6" height="12" rx="1" fill="#f0f9ff" />
+        
+        <rect x="260" y="207" width="6" height="12" rx="1" fill="#f0f9ff" />
+        <rect x="260" y="232" width="6" height="12" rx="1" fill="#f0f9ff" />
+        <rect x="260" y="257" width="6" height="12" rx="1" fill="#f0f9ff" />
+        <rect x="260" y="282" width="6" height="12" rx="1" fill="#f0f9ff" />
+        <rect x="260" y="307" width="6" height="12" rx="1" fill="#f0f9ff" />
+      </g>
+      
+      <!-- Windows Center Right Face -->
+      <g opacity="0.9">
+        <rect x="274" y="207" width="6" height="12" rx="1" fill="#e0f2fe" />
+        <rect x="274" y="232" width="6" height="12" rx="1" fill="#e0f2fe" />
+        <rect x="274" y="257" width="6" height="12" rx="1" fill="#e0f2fe" />
+        <rect x="274" y="282" width="6" height="12" rx="1" fill="#e0f2fe" />
+        <rect x="274" y="307" width="6" height="12" rx="1" fill="#e0f2fe" />
+        
+        <rect x="283" y="200" width="6" height="12" rx="1" fill="#e0f2fe" />
+        <rect x="283" y="225" width="6" height="12" rx="1" fill="#e0f2fe" />
+        <rect x="283" y="250" width="6" height="12" rx="1" fill="#e0f2fe" />
+        <rect x="283" y="275" width="6" height="12" rx="1" fill="#e0f2fe" />
+        <rect x="283" y="300" width="6" height="12" rx="1" fill="#e0f2fe" />
+      </g>
+    </g>
+
+    <!-- C. Right Tower (Blue-ish Accent) -->
+    <g id="tower-right">
+      <!-- Left side face -->
+      <path d="M 300 240 L 315 230 L 315 325 L 300 335 Z" fill="url(#building-right-left)" />
+      <!-- Right side face -->
+      <path d="M 315 230 L 330 240 L 330 335 L 315 325 Z" fill="url(#building-right-right)" />
+      
+      <!-- Windows (Right face) -->
+      <rect x="320" y="250" width="4" height="8" rx="0.5" fill="#e0f2fe" />
+      <rect x="320" y="265" width="4" height="8" rx="0.5" fill="#e0f2fe" />
+      <rect x="320" y="280" width="4" height="8" rx="0.5" fill="#e0f2fe" />
+    </g>
+
+    <!-- 3. GREEN SPROUT / LEAVES (Growing from the left inner arc) -->
+    <g id="leaf-sprout">
+      <!-- Stem -->
+      <path d="M 145 280 C 150 260, 165 220, 215 210" fill="none" stroke="url(#leaf-grad)" stroke-width="4.5" stroke-linecap="round" />
+      <!-- Upper Large Leaf -->
+      <path d="M 185 215 C 170 190, 180 160, 210 155 C 215 175, 205 200, 185 215 Z" fill="url(#leaf-grad)" stroke="#15803d" stroke-width="1" />
+      <!-- Lower Small Leaf -->
+      <path d="M 160 250 C 142 240, 142 215, 165 210 C 175 220, 172 240, 160 250 Z" fill="url(#leaf-grad)" stroke="#15803d" stroke-width="1" />
+    </g>
+
+    <!-- 4. CRADLING HAND (Cradles the bottom and right) -->
+    <path d="M 170 345 
+             C 170 345, 195 400, 256 410 
+             C 320 420, 360 380, 375 350
+             C 385 330, 380 325, 370 335
+             C 360 345, 345 365, 315 375
+             C 275 388, 230 375, 205 350
+             C 190 335, 180 335, 170 345 Z" 
+          fill="url(#hand-grad)" />
+
+    <!-- 5. WIRELESS CONNECTIVITY WAVES (Top Right) -->
+    <g id="wifi-waves" fill="none" stroke="#84cc16" stroke-linecap="round">
+      <!-- Wave Dot -->
+      <circle cx="340" cy="210" r="6" fill="#84cc16" stroke="none" />
+      <!-- Small Arc -->
+      <path d="M 324 190 C 335 178, 352 178, 363 190" stroke-width="4.5" />
+      <!-- Large Arc -->
+      <path d="M 312 174 C 332 154, 362 154, 382 174" stroke-width="4.5" />
+    </g>
+  </g>
+</svg>

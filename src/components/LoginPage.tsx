@@ -5,6 +5,7 @@ import { Mail, Lock, User, MapPin, CreditCard, ArrowRight, ShieldCheck, CheckCir
 import { createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail } from "firebase/auth";
 import { doc, setDoc, getDoc } from "firebase/firestore";
 import { auth, db } from "../firebase";
+import CivicSyncLogo from "./CivicSyncLogo";
 
 interface LoginPageProps {
   onLogin: (user: ResidentUser) => void;
@@ -270,7 +271,8 @@ export default function LoginPage({ onLogin, setView }: LoginPageProps) {
     <div className="max-w-4xl mx-auto space-y-10 py-4 font-sans text-left">
       
       {/* Header */}
-      <div className="text-center space-y-3 border-b border-black/5 dark:border-white/5 pb-8 relative">
+      <div className="text-center space-y-4 border-b border-black/5 dark:border-white/5 pb-8 relative flex flex-col items-center">
+        <CivicSyncLogo sizeClassName="w-16 h-16 mb-2" glow="subtle" animateFloating />
         <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-400 rounded-full text-[10px] font-mono uppercase tracking-wider">
           <ShieldCheck className="w-3.5 h-3.5 text-emerald-500 dark:text-emerald-400" />
           Secure Identification Console
