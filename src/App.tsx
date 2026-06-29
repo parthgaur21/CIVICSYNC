@@ -8,10 +8,13 @@ import LoginPage from "./components/LoginPage";
 import UserProfileModal from "./components/UserProfileModal";
 import CivicSyncAIAssistant from "./components/CivicSyncAIAssistant";
 import CivicImpactRewards from "./components/CivicImpactRewards";
+import CivicConnect from "./components/CivicConnect";
+import CivicMarketplace from "./components/CivicMarketplace";
+import CommandCenter from "./components/CommandCenter";
 import { RewardsProvider } from "./components/RewardsContext";
 import { IssueReport, Comment, Verification, ResidentUser } from "./types";
 import { MOCK_REPORTS } from "./mockData";
-import { AlertCircle, LayoutDashboard, Search, FileText, AlertTriangle, Sparkles, Building2, Flame, User, LogOut, ShieldCheck, Compass, RefreshCw, Trophy, Award } from "lucide-react";
+import { AlertCircle, LayoutDashboard, Search, FileText, AlertTriangle, Sparkles, Building2, Flame, User, LogOut, ShieldCheck, Compass, RefreshCw, Trophy, Award, Users, Store, Shield } from "lucide-react";
 import { onAuthStateChanged, signOut } from "firebase/auth";
 import { collection, doc, setDoc, updateDoc, deleteDoc, getDoc, onSnapshot } from "firebase/firestore";
 import { auth, db, handleFirestoreError, OperationType } from "./firebase";
@@ -19,7 +22,7 @@ import { triggerAction } from "./utils/rewardsManager";
 import ThemeToggle from "./components/ThemeToggle";
 import { useTheme } from "./components/ThemeContext";
 
-type ViewState = "landing" | "report" | "feed" | "dashboard" | "login" | "rewards";
+type ViewState = "landing" | "report" | "feed" | "dashboard" | "login" | "rewards" | "connect" | "marketplace" | "command-center";
 
 export default function App() {
   // Navigation State
@@ -526,6 +529,33 @@ export default function App() {
                     >
                       Impact Rewards
                     </button>
+
+                    <button
+                      onClick={() => setView("connect")}
+                      className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold tracking-wide transition duration-200 cursor-pointer ${
+                        view === "connect" ? "bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20" : "text-slate-500 dark:text-neutral-400 hover:text-slate-900 dark:hover:text-white"
+                      }`}
+                    >
+                      CivicConnect
+                    </button>
+
+                    <button
+                      onClick={() => setView("marketplace")}
+                      className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold tracking-wide transition duration-200 cursor-pointer ${
+                        view === "marketplace" ? "bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20" : "text-slate-500 dark:text-neutral-400 hover:text-slate-900 dark:hover:text-white"
+                      }`}
+                    >
+                      Civic Marketplace
+                    </button>
+
+                    <button
+                      onClick={() => setView("command-center")}
+                      className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold tracking-wide transition duration-200 cursor-pointer ${
+                        view === "command-center" ? "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20" : "text-slate-500 dark:text-neutral-400 hover:text-slate-900 dark:hover:text-white"
+                      }`}
+                    >
+                      Command Center
+                    </button>
                   </>
                 ) : (
                   <span className="text-[10px] text-neutral-500 px-3 py-1 bg-slate-200 dark:bg-black/25 rounded-md border border-black/5 dark:border-white/5 font-mono select-none">
@@ -704,6 +734,42 @@ export default function App() {
                   <Trophy className="w-4 h-4 shrink-0" />
                   Impact Rewards
                 </button>
+
+                <button
+                  onClick={() => setView("connect")}
+                  className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-bold transition duration-200 cursor-pointer ${
+                    view === "connect"
+                      ? "bg-purple-100/50 dark:bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-200/50 dark:border-purple-500/20"
+                      : "text-slate-600 dark:text-neutral-400 hover:bg-slate-200/50 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white border border-transparent"
+                  }`}
+                >
+                  <Users className="w-4 h-4 shrink-0 text-purple-500" />
+                  CivicConnect
+                </button>
+
+                <button
+                  onClick={() => setView("marketplace")}
+                  className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-bold transition duration-200 cursor-pointer ${
+                    view === "marketplace"
+                      ? "bg-purple-100/50 dark:bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-200/50 dark:border-purple-500/20"
+                      : "text-slate-600 dark:text-neutral-400 hover:bg-slate-200/50 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white border border-transparent"
+                  }`}
+                >
+                  <Store className="w-4 h-4 shrink-0 text-purple-500" />
+                  Civic Marketplace
+                </button>
+
+                <button
+                  onClick={() => setView("command-center")}
+                  className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-bold transition duration-200 cursor-pointer ${
+                    view === "command-center"
+                      ? "bg-indigo-100/50 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-400 border border-indigo-200/50 dark:border-indigo-500/20"
+                      : "text-slate-600 dark:text-neutral-400 hover:bg-slate-200/50 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white border border-transparent"
+                  }`}
+                >
+                  <ShieldCheck className="w-4 h-4 shrink-0 text-indigo-500" />
+                  Command Center
+                </button>
               </nav>
             </div>
 
@@ -749,7 +815,7 @@ export default function App() {
                   <span className="h-1.5 w-1.5 rounded-full bg-purple-400 animate-pulse shrink-0" />
                 </div>
                 <h2 className="text-sm font-extrabold text-slate-500 dark:text-neutral-400 uppercase tracking-wider hidden lg:block">
-                  {view === "dashboard" ? "Command Center / Analytics" : view === "report" ? "Incident Reporting Intake" : "Public Safety Board"}
+                  {view === "dashboard" ? "Command Center / Analytics" : view === "report" ? "Incident Reporting Intake" : view === "connect" ? "Hyperlocal Community Connection" : view === "marketplace" ? "Civic Marketplace" : view === "command-center" ? "Municipal Officer Command Center" : "Public Safety Board"}
                 </h2>
               </div>
 
@@ -796,7 +862,12 @@ export default function App() {
                 {/* Mobile Menu Toggle Dropdown */}
                 <div className="lg:hidden flex gap-2">
                   <button
-                    onClick={() => setView(view === "dashboard" ? "report" : view === "report" ? "feed" : "dashboard")}
+                    onClick={() => {
+                      const views: ViewState[] = ["dashboard", "report", "feed", "rewards", "connect", "marketplace", "command-center"];
+                      const currentIdx = views.indexOf(view);
+                      const nextView = views[(currentIdx + 1) % views.length];
+                      setView(nextView);
+                    }}
                     className="px-3 py-1.5 bg-slate-100 dark:bg-white/5 border border-black/5 dark:border-white/5 rounded-xl text-[10px] font-bold text-slate-700 dark:text-neutral-300 cursor-pointer hover:bg-slate-200 dark:hover:bg-white/10"
                   >
                     Switch Page
@@ -839,6 +910,9 @@ export default function App() {
                   )}
                   {view === "dashboard" && <Dashboard reports={reports} setView={setView} onUpdateReport={handleUpdateReport} />}
                   {view === "rewards" && <CivicImpactRewards currentUser={currentUser} setView={setView} />}
+                  {view === "connect" && <CivicConnect currentUser={currentUser} />}
+                  {view === "marketplace" && <CivicMarketplace currentUser={currentUser} />}
+                  {view === "command-center" && <CommandCenter currentUser={currentUser} />}
                 </motion.div>
               </AnimatePresence>
             </main>

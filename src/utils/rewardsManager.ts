@@ -334,7 +334,7 @@ export const MOCK_LEADERBOARD: LeaderboardEntry[] = [
   { id: "lead-3", name: "Siddharth Sen", badge: "City Guardian", points: 940, reputation: 92, weeklyRank: 3, monthlyRank: 4, streak: 6, avatarColor: "from-teal-400 to-blue-500" },
   { id: "lead-4", name: "Meera Patel", badge: "Civic Champion", points: 680, reputation: 89, weeklyRank: 4, monthlyRank: 3, streak: 5, avatarColor: "from-purple-400 to-indigo-500" },
   { id: "lead-5", name: "Vikram Malhotra", badge: "Civic Champion", points: 510, reputation: 91, weeklyRank: 5, monthlyRank: 5, streak: 4, avatarColor: "from-fuchsia-400 to-pink-500" },
-  { id: "lead-6", name: "Priya Sharma", badge: "Active Citizen", points: 280, reputation: 87, weeklyRank: 6, monthlyRank: 8, streak: 3, avatarColor: "from-green-400 to-emerald-600" },
+  { id: "lead-6", name: "Raksha Yadav", badge: "Active Citizen", points: 280, reputation: 87, weeklyRank: 6, monthlyRank: 8, streak: 3, avatarColor: "from-green-400 to-emerald-600" },
   { id: "lead-7", name: "Arjun Reddy", badge: "Active Citizen", points: 210, reputation: 85, weeklyRank: 7, monthlyRank: 6, streak: 2, avatarColor: "from-cyan-400 to-sky-600" },
   { id: "lead-8", name: "Deepika Rao", badge: "Active Citizen", points: 150, reputation: 88, weeklyRank: 8, monthlyRank: 7, streak: 3, avatarColor: "from-blue-400 to-indigo-600" },
   { id: "lead-9", name: "Rohan Das", badge: "Civic Starter", points: 90, reputation: 82, weeklyRank: 9, monthlyRank: 10, streak: 1, avatarColor: "from-amber-400 to-yellow-600" },

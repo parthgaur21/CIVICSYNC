@@ -14,22 +14,22 @@ interface LoginPageProps {
 const DEMO_USERS: ResidentUser[] = [
   {
     id: "res-101",
-    name: "Priya Sharma",
-    email: "priya@mumbai.gov.in",
+    name: "Raksha Yadav",
+    email: "raksha@mumbai.gov.in",
     ward: "Bandra West",
     residentCardId: "RC-MUM-4812",
   },
   {
     id: "res-102",
-    name: "Anand Iyer",
-    email: "anand@bengaluru.org",
+    name: "Abhishek Singh",
+    email: "abhishek@bengaluru.org",
     ward: "Koramangala",
     residentCardId: "RC-BLR-2091",
   },
   {
     id: "res-103",
-    name: "Kabir Dev",
-    email: "kabir@delhi.net",
+    name: "Ansh Shukla",
+    email: "ansh@delhi.net",
     ward: "Connaught Place",
     residentCardId: "RC-DEL-5144",
   },
