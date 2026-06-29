@@ -1,0 +1,8 @@
+{
+  "firestore": [
+    {
+      "database": "ai-studio-civicsync-809da8e4-4d97-414a-b446-b25c14e09a1f",
+      "rules": "firestore.rules"
+    }
+  ]
+}

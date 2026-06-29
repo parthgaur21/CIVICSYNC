@@ -1,0 +1,418 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100vw;
+  width: 100%;
+  position: relative;
+  touch-action: manipulation;
+}
+
+:root {
+  --font-sans-val: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display-val: "Space Grotesk", sans-serif;
+  --font-mono-val: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --surface: #ffffff;
+  --surface-dim: #f8fafc;
+  --surface-bright: #ffffff;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f1f5f9;
+  --surface-container: #e2e8f0;
+  --surface-container-high: #cbd5e1;
+  --surface-container-highest: #94a3b8;
+  --on-surface: #0f172a;
+  --on-surface-variant: #475569;
+  --inverse-surface: #0f172a;
+  --inverse-on-surface: #f8fafc;
+  --outline: #cbd5e1;
+  --outline-variant: #e2e8f0;
+  --surface-tint: #10b981;
+  --primary: #10b981;
+  --on-primary: #ffffff;
+  --primary-container: #ecfdf5;
+  --on-primary-container: #047857;
+  --inverse-primary: #f59e0b;
+  --secondary: #3b82f6;
+  --on-secondary: #ffffff;
+  --secondary-container: #eff6ff;
+  --on-secondary-container: #1d4ed8;
+  --tertiary: #f43f5e;
+  --on-tertiary: #ffffff;
+  --tertiary-container: #ffe4e6;
+  --on-tertiary-container: #9f1239;
+  --error: #ef4444;
+  --on-error: #ffffff;
+  --error-container: #fee2e2;
+  --on-error-container: #991b1b;
+  --severity-critical: #ef4444;
+  --severity-high: #f59e0b;
+  --severity-medium: #3b82f6;
+  --severity-low: #10b981;
+  --trust-passed: #10b981;
+  --trust-suspicious: #ef4444;
+  --background-deep: #f8fafc;
+
+  --glass-bg: rgba(255, 255, 255, 0.75);
+  --glass-border: rgba(15, 23, 42, 0.05);
+  --glass-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.04), 0 1px 3px 0 rgba(15, 23, 42, 0.02);
+  --glass-hover-bg: rgba(255, 255, 255, 0.9);
+  --glass-hover-border: rgba(16, 185, 129, 0.3);
+  --glass-hover-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(16, 185, 129, 0.04);
+
+  --scrollbar-track: rgba(15, 23, 42, 0.02);
+  --scrollbar-thumb: rgba(15, 23, 42, 0.08);
+  --scrollbar-thumb-hover: rgba(16, 185, 129, 0.25);
+
+  --input-bg: rgba(241, 245, 249, 0.6);
+  --input-border: rgba(15, 23, 42, 0.05);
+  --input-focus-bg: #ffffff;
+  --input-focus-border: rgba(16, 185, 129, 0.4);
+  --input-focus-shadow: 0 0 16px rgba(16, 185, 129, 0.08);
+
+  --chart-grid: rgba(15, 23, 42, 0.04);
+  --tooltip-bg: rgba(255, 255, 255, 0.98);
+  --tooltip-border: rgba(15, 23, 42, 0.06);
+}
+
+.dark {
+  --surface: #0a0718;
+  --surface-dim: #070512;
+  --surface-bright: #1b1633;
+  --surface-container-lowest: #030208;
+  --surface-container-low: #0e0a24;
+  --surface-container: #120d2f;
+  --surface-container-high: #1c1544;
+  --surface-container-highest: #281f5e;
+  --on-surface: #f1ecf9;
+  --on-surface-variant: #d0c8e3;
+  --inverse-surface: #f1ecf9;
+  --inverse-on-surface: #120d2f;
+  --outline: #8c82ab;
+  --outline-variant: #3a325e;
+  --surface-tint: #c5b5ff;
+  --primary: #a855f7;
+  --on-primary: #1e003b;
+  --primary-container: #4c0099;
+  --on-primary-container: #ebd6ff;
+  --inverse-primary: #7c2d12;
+  --secondary: #06b6d4;
+  --on-secondary: #003640;
+  --secondary-container: #008399;
+  --on-secondary-container: #d2f8ff;
+  --tertiary: #f43f5e;
+  --on-tertiary: #4c0012;
+  --tertiary-container: #990024;
+  --on-tertiary-container: #ffd6df;
+  --error: #ef4444;
+  --on-error: #ffffff;
+  --error-container: #991b1b;
+  --on-error-container: #fef2f2;
+  --severity-critical: #ef4444;
+  --severity-high: #f59e0b;
+  --severity-medium: #06b6d4;
+  --severity-low: #10b981;
+  --trust-passed: #10b981;
+  --trust-suspicious: #ef4444;
+  --background-deep: #03010c;
+
+  --glass-bg: rgba(10, 7, 24, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.05);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+  --glass-hover-bg: rgba(16, 11, 38, 0.7);
+  --glass-hover-border: rgba(168, 85, 247, 0.25);
+  --glass-hover-shadow: 0 16px 40px 0 rgba(168, 85, 247, 0.15), 0 0 20px 2px rgba(168, 85, 247, 0.05);
+
+  --scrollbar-track: rgba(3, 1, 10, 0.4);
+  --scrollbar-thumb: rgba(255, 255, 255, 0.08);
+  --scrollbar-thumb-hover: rgba(168, 85, 247, 0.45);
+
+  --input-bg: rgba(7, 5, 18, 0.75);
+  --input-border: rgba(255, 255, 255, 0.06);
+  --input-focus-bg: rgba(4, 3, 10, 0.9);
+  --input-focus-border: rgba(168, 85, 247, 0.5);
+  --input-focus-shadow: 0 0 20px rgba(168, 85, 247, 0.15);
+
+  --chart-grid: rgba(255, 255, 255, 0.05);
+  --tooltip-bg: rgba(10, 7, 24, 0.95);
+  --tooltip-border: rgba(255, 255, 255, 0.1);
+}
+
+@theme {
+  --font-sans: var(--font-sans-val);
+  --font-display: var(--font-display-val);
+  --font-mono: var(--font-mono-val);
+
+  --color-surface: var(--surface);
+  --color-surface-dim: var(--surface-dim);
+  --color-surface-bright: var(--surface-bright);
+  --color-surface-container-lowest: var(--surface-container-lowest);
+  --color-surface-container-low: var(--surface-container-low);
+  --color-surface-container: var(--surface-container);
+  --color-surface-container-high: var(--surface-container-high);
+  --color-surface-container-highest: var(--surface-container-highest);
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-variant: var(--on-surface-variant);
+  --color-inverse-surface: var(--inverse-surface);
+  --color-inverse-on-surface: var(--inverse-on-surface);
+  --color-outline: var(--outline);
+  --color-outline-variant: var(--outline-variant);
+  --color-surface-tint: var(--surface-tint);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-primary-container: var(--primary-container);
+  --color-on-primary-container: var(--on-primary-container);
+  --color-inverse-primary: var(--inverse-primary);
+  --color-secondary: var(--secondary);
+  --color-on-secondary: var(--on-secondary);
+  --color-secondary-container: var(--secondary-container);
+  --color-on-secondary-container: var(--on-secondary-container);
+  --color-tertiary: var(--tertiary);
+  --color-on-tertiary: var(--on-tertiary);
+  --color-tertiary-container: var(--tertiary-container);
+  --color-on-tertiary-container: var(--on-tertiary-container);
+  --color-error: var(--error);
+  --color-on-error: var(--on-error);
+  --color-error-container: var(--error-container);
+  --color-on-error-container: var(--on-error-container);
+  --color-severity-critical: var(--severity-critical);
+  --color-severity-high: var(--severity-high);
+  --color-severity-medium: var(--severity-medium);
+  --color-severity-low: var(--severity-low);
+  --color-trust-passed: var(--trust-passed);
+  --color-trust-suspicious: var(--trust-suspicious);
+  --color-background-deep: var(--background-deep);
+}
+
+@layer utilities {
+  .glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+  }
+
+  .glass-panel-hover {
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .glass-panel-hover:hover {
+    background: var(--glass-hover-bg);
+    border-color: var(--glass-hover-border);
+    box-shadow: var(--glass-hover-shadow);
+    transform: translateY(-3px);
+  }
+
+  .glass-input {
+    background: var(--input-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--input-border);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .glass-input:focus {
+    background: var(--input-focus-bg);
+    border-color: var(--input-focus-border);
+    box-shadow: var(--input-focus-shadow);
+  }
+
+  .glow-purple {
+    box-shadow: 0 0 40px 4px rgba(168, 85, 247, 0.15);
+  }
+
+  .glow-emerald {
+    box-shadow: 0 0 40px 4px rgba(16, 185, 129, 0.15);
+  }
+
+  .glow-cyan {
+    box-shadow: 0 0 40px 4px rgba(6, 182, 212, 0.15);
+  }
+}
+
+/* Beautiful custom modern scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* Smooth globally animated transition of colors when shifting theme */
+body, div, header, aside, main, section, footer, button, p, span, h1, h2, h3, h4, h5, h6, input, textarea, select {
+  transition-property: background-color, border-color, color, fill, stroke, box-shadow;
+  transition-duration: 350ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==========================================
+   LIGHT MODE ROBUST APPLICATION-WIDE OVERRIDES
+   ========================================== */
+html:not(.dark) {
+  background-color: #F8FAFC !important;
+  color: #0F172A !important;
+}
+
+html:not(.dark) body {
+  background-color: #F8FAFC !important;
+  color: #0F172A !important;
+}
+
+/* Force dark text globally inside any over-styled container in light mode */
+html:not(.dark) .glass-panel,
+html:not(.dark) .bg-slate-950,
+html:not(.dark) .bg-slate-900,
+html:not(.dark) .bg-slate-800,
+html:not(.dark) .bg-\[\#070512\],
+html:not(.dark) .bg-\[\#0a0718\],
+html:not(.dark) .bg-\[\#120b24\],
+html:not(.dark) .bg-\[\#120a24\],
+html:not(.dark) .bg-\[\#110926\],
+html:not(.dark) .bg-\[\#080516\],
+html:not(.dark) .bg-\[\#1b1633\],
+html:not(.dark) .bg-\[\#1b1139\],
+html:not(.dark) .bg-\[\#0d0720\],
+html:not(.dark) .bg-black\/25,
+html:not(.dark) .bg-black\/35,
+html:not(.dark) .bg-black\/40,
+html:not(.dark) .bg-\[\#0b0819\]\/60 {
+  background-color: #FFFFFF !important;
+  color: #0F172A !important;
+  border-color: #E2E8F0 !important;
+  box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.04), 0 1px 3px 0 rgba(15, 23, 42, 0.02) !important;
+}
+
+/* Secondary background override for low contrast elements */
+html:not(.dark) .bg-slate-900,
+html:not(.dark) .bg-\[\#070512\],
+html:not(.dark) .bg-\[\#0e0a24\],
+html:not(.dark) .bg-slate-50\/80,
+html:not(.dark) .bg-black\/50 {
+  background-color: #F1F5F9 !important;
+  color: #0F172A !important;
+}
+
+/* Hover background adjustments */
+html:not(.dark) .hover\:bg-white\/5:hover,
+html:not(.dark) .dark\:hover\:bg-white\/5:hover,
+html:not(.dark) .hover\:bg-slate-200\/50:hover,
+html:not(.dark) .hover\:bg-slate-200\/80:hover {
+  background-color: #F1F5F9 !important;
+}
+
+/* Border color overrides */
+html:not(.dark) .border-white\/5,
+html:not(.dark) .border-white\/10,
+html:not(.dark) .border-purple-500\/10,
+html:not(.dark) .border-neutral-800 {
+  border-color: #E2E8F0 !important;
+}
+
+/* Typography contrast improvements in light mode */
+html:not(.dark) h1,
+html:not(.dark) h2,
+html:not(.dark) h3,
+html:not(.dark) h4,
+html:not(.dark) h5,
+html:not(.dark) h6 {
+  color: #0F172A !important;
+}
+
+html:not(.dark) p,
+html:not(.dark) .text-neutral-400,
+html:not(.dark) .text-slate-400,
+html:not(.dark) .text-slate-500,
+html:not(.dark) .text-neutral-500,
+html:not(.dark) .dark\:text-neutral-400 {
+  color: #64748B !important;
+}
+
+html:not(.dark) .text-slate-600,
+html:not(.dark) .text-neutral-300,
+html:not(.dark) .text-slate-300 {
+  color: #334155 !important;
+}
+
+/* Override purple or cyan accent text that has low contrast on light backgrounds */
+html:not(.dark) .text-purple-300,
+html:not(.dark) .text-purple-400,
+html:not(.dark) .text-cyan-400,
+html:not(.dark) .text-cyan-300 {
+  color: #3B82F6 !important; /* Maps to high-contrast Sky Blue */
+}
+
+html:not(.dark) .text-emerald-300,
+html:not(.dark) .text-emerald-400 {
+  color: #10B981 !important; /* Maps to emerald accent */
+}
+
+/* Select options readability */
+html:not(.dark) option {
+  background-color: #FFFFFF !important;
+  color: #0F172A !important;
+}
+
+/* Ensure form controls are readable */
+html:not(.dark) input,
+html:not(.dark) select,
+html:not(.dark) textarea {
+  background-color: #FFFFFF !important;
+  color: #0F172A !important;
+  border-color: #E2E8F0 !important;
+}
+
+html:not(.dark) label {
+  color: #0F172A !important;
+}
+
+/* Exclude colored action elements and buttons from being turned white or dark text */
+html:not(.dark) button.bg-gradient-to-r,
+html:not(.dark) button.bg-gradient-to-tr,
+html:not(.dark) .bg-emerald-500,
+html:not(.dark) .bg-emerald-600,
+html:not(.dark) .bg-rose-500,
+html:not(.dark) .bg-rose-600,
+html:not(.dark) .bg-teal-500,
+html:not(.dark) .bg-teal-600,
+html:not(.dark) .bg-blue-500,
+html:not(.dark) .bg-blue-600,
+html:not(.dark) .bg-purple-600,
+html:not(.dark) .bg-indigo-600,
+html:not(.dark) .bg-emerald-500 * {
+  color: #FFFFFF !important;
+}
+
+/* Special fix for Recharts Tooltip container */
+html:not(.dark) .recharts-default-tooltip {
+  background-color: #FFFFFF !important;
+  border-color: #E2E8F0 !important;
+  color: #0F172A !important;
+}
+
+/* Special Leaflet popup styles overrides in light mode */
+html:not(.dark) .custom-leaflet-popup .leaflet-popup-content-wrapper,
+html:not(.dark) .leaflet-popup-content-wrapper {
+  background-color: #FFFFFF !important;
+  color: #0F172A !important;
+  border: 1px solid #E2E8F0 !important;
+  box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08) !important;
+}
+html:not(.dark) .leaflet-popup-tip {
+  background-color: #FFFFFF !important;
+}

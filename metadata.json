@@ -1,0 +1,6 @@
+{
+  "name": "Civic Sync",
+  "description": "A modern web application for citizens to report local issues, classified and analyzed with AI to automatically draft official complaints, recommend departments, and synchronize community actions.",
+  "requestFramePermissions": ["geolocation", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

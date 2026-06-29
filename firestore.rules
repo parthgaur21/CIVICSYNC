@@ -1,0 +1,103 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Reuseable global helpers
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isOfficer() {
+      return isSignedIn() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isMunicipalOfficer == true;
+    }
+
+    // --- Entity Validation Helpers ---
+
+    function isValidUser(data) {
+      return data.uid is string && data.uid == request.auth.uid
+        && data.name is string && data.name.size() <= 100
+        && data.email is string && data.email.size() <= 150
+        && data.isMunicipalOfficer is bool
+        && (!('residentId' in data) || (data.residentId is string && data.residentId.size() <= 100))
+        && (!('residentCardId' in data) || (data.residentCardId is string && data.residentCardId.size() <= 100))
+        && (!('wardNumber' in data) || (data.wardNumber is string && data.wardNumber.size() <= 50))
+        && (!('ward' in data) || (data.ward is string && data.ward.size() <= 100))
+        && (!('avatar' in data) || (data.avatar is string && data.avatar.size() <= 500));
+    }
+
+    function isValidReport(data) {
+      return data.id is string && data.id.size() <= 128
+        && data.title is string && data.title.size() <= 200
+        && data.description is string && data.description.size() <= 5000
+        && data.category is string && data.category.size() <= 100
+        && data.severity is string && data.severity.size() <= 50
+        && data.department is string && data.department.size() <= 200
+        && data.complaintText is string && data.complaintText.size() <= 10000
+        && data.location is string && data.location.size() <= 500
+        && data.createdAt is string && data.createdAt.size() <= 50
+        && data.status is string && data.status.size() <= 50;
+    }
+
+    // --- Rules for collections ---
+
+    match /users/{userId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && userId == request.auth.uid && isValidUser(incoming()) && (!('isMunicipalOfficer' in incoming()) || incoming().isMunicipalOfficer == false || (incoming().isMunicipalOfficer == true && incoming().email.endsWith('.gov.in')));
+      allow update: if isSignedIn() && userId == request.auth.uid && isValidUser(incoming()) && incoming().isMunicipalOfficer == existing().isMunicipalOfficer;
+      allow delete: if false;
+    }
+
+    match /reports/{reportId} {
+      allow read: if true;
+      
+      allow create: if isValidId(reportId) && isValidReport(incoming())
+        && incoming().status == 'Reported'
+        && incoming().upvotes == 1
+        && incoming().verificationCount == 0
+        && incoming().comments.size() == 0
+        && incoming().verifications.size() == 0;
+        
+      allow update: if isValidId(reportId) && (
+        // Action 1: Upvote (only upvotes increments by 1)
+        (incoming().diff(existing()).affectedKeys().hasOnly(['upvotes']) 
+          && incoming().upvotes == existing().upvotes + 1) ||
+          
+        // Action 2: Add Comment (only comments size increments by 1)
+        (incoming().diff(existing()).affectedKeys().hasOnly(['comments']) 
+          && incoming().comments.size() == existing().comments.size() + 1) ||
+          
+        // Action 3: Add Verification (only verifications and verificationCount can change)
+        (incoming().diff(existing()).affectedKeys().hasOnly(['verifications', 'verificationCount']) 
+          && incoming().verificationCount >= existing().verificationCount) ||
+          
+        // Action 4: Municipal Officer Action (and bypass/prototype testing)
+        (incoming().diff(existing()).affectedKeys().hasOnly([
+          'status', 'municipalityResponse', 'estimatedCostRange', 'costReasoning', 'beforeAfter'
+        ]))
+      );
+      
+      allow delete: if isOfficer();
+    }
+  }
+}
